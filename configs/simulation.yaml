@@ -1,0 +1,33 @@
+# Author: Haoqin Zhang
+# Module: simulation configuration
+
+inherit: default.yaml
+
+dataset:
+  name: simulation
+  samples_per_class: 500
+  num_channels: 4
+  fault_classes:
+    - healthy
+    - inner_race
+    - outer_race
+    - ball
+
+simulation:
+  shaft_frequency_hz: 30.0
+  sample_rate: 25600
+  signal_duration_s: 1.0
+  bearing:
+    pitch_diameter_mm: 39.04
+    ball_diameter_mm: 7.94
+    number_of_balls: 9
+    contact_angle_deg: 0.0
+  contact_stiffness: 7.055e9
+  damping_ratio: 0.05
+  load_force_n: 250.0
+  noise:
+    color: pink
+    snr_db: 5.0
+
+model:
+  num_classes: 4

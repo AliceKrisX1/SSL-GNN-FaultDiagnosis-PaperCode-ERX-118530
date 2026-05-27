@@ -1,0 +1,60 @@
+# Author: Haoqin Zhang
+# Module: default configuration
+
+seed: 42
+device: cuda
+
+cache_dir: ~/.cache/papercode_r1
+work_dir: ./runs
+
+signal:
+  window_length: 1024
+  overlap_ratio: 0.5
+  sub_segments: 8
+  sub_segment_overlap: 0.1
+  sample_rate: 12000
+
+stft:
+  window_length: 64
+  hop_length: 32
+  window_type: hamming
+
+model:
+  hidden_dim: 128
+  projection_dim: 128
+  graph_temperature: 0.3
+  num_gcn_layers: 3
+  gcn_dropout: 0.2
+  pooling: mean_max
+  num_classes: 10
+
+ssl:
+  confidence_threshold: 0.95
+  lambda_u: 1.0
+  lambda_sparsity: 0.001
+  lambda_laplacian: 0.0005
+  warmup_epochs: 30
+
+diffusion:
+  timesteps: 1000
+  beta_start: 0.0001
+  beta_end: 0.02
+  unet_channels: [64, 128, 256]
+  time_embed_dim: 128
+  class_embed_dim: 64
+  generated_multiplier: 4
+
+optimizer:
+  name: adam
+  learning_rate: 0.001
+  weight_decay: 0.0005
+  batch_size: 32
+  epochs: 200
+  cosine_t_max: 200
+
+evaluation:
+  num_seeds: 5
+  test_ratio: 0.3
+
+few_shot:
+  shots_per_class: 5

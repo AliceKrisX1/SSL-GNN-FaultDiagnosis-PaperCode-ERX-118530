@@ -1,0 +1,32 @@
+# Author: Haoqin Zhang
+# Module: paderborn configuration
+
+inherit: default.yaml
+
+dataset:
+  name: paderborn
+  remote_url: <insert_github_raw_url_here>
+  archive_filename: paderborn_archive.zip
+  channels:
+    - acceleration
+    - motor_current
+  fault_classes:
+    - healthy
+    - inner_artificial
+    - outer_artificial
+    - inner_real
+    - outer_real
+  files_per_class:
+    healthy: k001.mat
+    inner_artificial: ka01.mat
+    outer_artificial: ko01.mat
+    inner_real: ki01.mat
+    outer_real: kr01.mat
+  acceleration_key: vibration_1
+  current_key: phase_current_1
+
+model:
+  num_classes: 5
+
+few_shot:
+  shots_per_class: 5

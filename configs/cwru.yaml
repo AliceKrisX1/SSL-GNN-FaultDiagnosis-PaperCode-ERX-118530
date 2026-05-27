@@ -1,0 +1,42 @@
+# Author: Haoqin Zhang
+# Module: cwru configuration
+
+inherit: default.yaml
+
+dataset:
+  name: cwru
+  remote_url: <insert_github_raw_url_here>
+  archive_filename: cwru_archive.zip
+  channels:
+    - drive_end
+    - fan_end
+  fault_classes:
+    - normal
+    - inner_007
+    - inner_014
+    - inner_021
+    - ball_007
+    - ball_014
+    - ball_021
+    - outer_007
+    - outer_014
+    - outer_021
+  files_per_class:
+    normal: normal.mat
+    inner_007: ir007.mat
+    inner_014: ir014.mat
+    inner_021: ir021.mat
+    ball_007: b007.mat
+    ball_014: b014.mat
+    ball_021: b021.mat
+    outer_007: or007.mat
+    outer_014: or014.mat
+    outer_021: or021.mat
+  drive_end_key: DE_time
+  fan_end_key: FE_time
+
+few_shot:
+  shots_per_class: 5
+
+noise_robustness:
+  snr_db_list: [-4, 0, 4, 8, 12, 16, 20]
